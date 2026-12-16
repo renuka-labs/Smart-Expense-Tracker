@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Expense Tracker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <h2>💰 Smart Expense</h2>
+
+            <nav>
+                <a href="#" class="active">Dashboard</a>
+                <a href="#add-expense">Add Expense</a>
+                <a href="#expense-history">Expense History</a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <header>
+                <h1>Dashboard</h1>
+                <p>Welcome to your Smart Expense Tracker!</p>
+            </header>
+
+            <!-- Summary Cards -->
+            <section class="summary">
+
+                <div class="card">
+                    <h3>Total Expenses</h3>
+                    <h2 id="total-expenses">₹0</h2>
+                </div>
+
+                <div class="card">
+                    <h3>Total Transactions</h3>
+                    <h2 id="total-transactions">0</h2>
+                </div>
+
+                <div class="card">
+                    <h3>Average Expense</h3>
+                    <h2 id="average-expense">₹0</h2>
+                </div>
+
+            </section>
+
+            <!-- Add Expense Form -->
+            <section class="form-section" id="add-expense">
+
+                <h2>Add New Expense</h2>
+
+                <form id="expense-form">
+
+                    <input
+                        type="text"
+                        id="title"
+                        placeholder="Expense Title"
+                        required
+                    >
+
+                    <input
+                        type="number"
+                        id="amount"
+                        placeholder="Amount (₹)"
+                        min="0.01"
+                        step="0.01"
+                        required
+                    >
+
+                    <select id="category" required>
+                        <option value="">Select Category</option>
+                        <option value="Food">Food</option>
+                        <option value="Travel">Travel</option>
+                        <option value="Shopping">Shopping</option>
+                        <option value="Education">Education</option>
+                        <option value="Bills">Bills</option>
+                        <option value="Health">Health</option>
+                        <option value="Other">Other</option>
+                    </select>
+
+                    <input
+                        type="date"
+                        id="expense-date"
+                        required
+                    >
+
+                    <textarea
+                        id="description"
+                        placeholder="Description"
+                    ></textarea>
+
+                    <button type="submit">Add Expense</button>
+
+                </form>
+
+                <p id="form-message"></p>
+
+            </section>
+
+<!-- Expense Analytics -->
+<section class="history" id="analytics">
+    <h2>Expense Analytics</h2>
+
+<div class="monthly-summary">
+    <h3>Monthly Spending Summary</h3>
+
+    <label for="monthFilter">Select Month:</label>
+    <input type="month" id="monthFilter">
+
+    <h2 id="monthlyTotal">₹0.00</h2>
+
+    <p id="monthlyCount">Total Transactions: 0</p>
+</div>
+
+
+    <div class="charts-container">
+        <div class="chart-card">
+            <h3>Category-wise Expenses</h3>
+            <canvas id="categoryChart"></canvas>
+        </div>
+
+        <div class="chart-card">
+            <h3>Monthly Expenses</h3>
+            <canvas id="monthlyChart"></canvas>
+        </div>
+    </div>
+</section>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+
+            <!-- Expense History -->
+            <section class="history" id="expense-history">
+                
+<div class="export-section">
+    <h3>Download Expense Report</h3>
+    <p>Download all your expenses as a CSV file.</p>
+
+    <button id="downloadCsv" type="button">
+        Download CSV Report
+    </button>
+    <button id="downloadPdf" type="button">
+    Download PDF Report
+</button>
+</div>
+
+                <h2>Expense History</h2>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Title</th>
+                            <th>Amount</th>
+                            <th>Category</th>
+                            <th>Date</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="expense-list">
+                    </tbody>
+                </table>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
